@@ -14,14 +14,13 @@
     />
     <meta name="apple-mobile-web-app-title" content="Smart Menu Gym" />
 
-    <!-- Vista Previa Prolija al compartir enlace por WhatsApp -->
     <meta
       property="og:title"
       content="SMART MENU GYM · Plataforma Web & App para Gimnasios"
     />
     <meta
       property="og:description"
-      content="Demo interactiva: Landing Page, Calendario de Clases, Panel Cliente/Admin, Sistema de Puntos y Comunidad. Base de datos propia y 0% comisiones."
+      content="Demo interactiva: Login por roles, Rutinas, Calendario de Clases con Cupos, Panel Admin/Staff, Sistema de Puntos y Comunidad. Base de datos propia y 0% comisiones."
     />
     <meta property="og:type" content="website" />
 
@@ -58,8 +57,8 @@
             transparent 46%
           );
         --glass: rgba(13, 21, 36, 0.68);
-        --glass-strong: rgba(11, 18, 32, 0.88);
-        --glass-subtle: rgba(22, 33, 54, 0.52);
+        --glass-strong: rgba(11, 18, 32, 0.9);
+        --glass-subtle: rgba(22, 33, 54, 0.55);
         --border: rgba(148, 163, 184, 0.16);
         --border-strong: rgba(56, 189, 248, 0.42);
         --ink: #f1f5f9;
@@ -74,6 +73,8 @@
         --amber-soft: rgba(251, 191, 36, 0.14);
         --danger: #f87171;
         --danger-soft: rgba(248, 113, 113, 0.14);
+        --purple: #c084fc;
+        --purple-soft: rgba(192, 132, 252, 0.14);
         --shadow: 0 20px 44px -16px rgba(0, 0, 0, 0.65);
         --blur: blur(20px);
       }
@@ -96,9 +97,9 @@
             rgba(56, 189, 248, 0.08),
             transparent 45%
           );
-        --glass: rgba(255, 255, 255, 0.78);
-        --glass-strong: rgba(255, 255, 255, 0.92);
-        --glass-subtle: rgba(241, 245, 249, 0.75);
+        --glass: rgba(255, 255, 255, 0.8);
+        --glass-strong: rgba(255, 255, 255, 0.94);
+        --glass-subtle: rgba(241, 245, 249, 0.8);
         --border: rgba(148, 163, 184, 0.3);
         --border-strong: rgba(2, 132, 199, 0.42);
         --ink: #0f172a;
@@ -113,6 +114,8 @@
         --amber-soft: rgba(217, 119, 6, 0.12);
         --danger: #dc2626;
         --danger-soft: rgba(220, 38, 38, 0.1);
+        --purple: #7e22ce;
+        --purple-soft: rgba(126, 34, 206, 0.1);
         --shadow: 0 16px 36px -14px rgba(15, 23, 42, 0.1);
       }
 
@@ -146,9 +149,6 @@
         letter-spacing: -0.02em;
       }
 
-      /* =========================================================
-         PANELES DE VIDRIO MINIMALISTAS Y ESPACIADOS
-      ========================================================= */
       .glass-panel {
         background: var(--glass);
         backdrop-filter: var(--blur);
@@ -157,7 +157,9 @@
         box-shadow: var(--shadow);
       }
 
-      /* NAVBAR */
+      /* =========================================================
+         NAVBAR & ESTADO DE SESIÓN / LOGIN
+      ========================================================= */
       .navbar {
         position: sticky;
         top: 0;
@@ -169,13 +171,13 @@
       }
 
       .nav-inner {
-        max-width: 1240px;
+        max-width: 1260px;
         margin: 0 auto;
-        padding: 14px 22px;
+        padding: 13px 20px;
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 16px;
+        gap: 14px;
         flex-wrap: wrap;
       }
 
@@ -225,9 +227,9 @@
       .nav-links {
         display: flex;
         align-items: center;
-        gap: 6px;
+        gap: 5px;
         background: var(--glass-subtle);
-        padding: 6px;
+        padding: 5px;
         border-radius: 15px;
         border: 1px solid var(--border);
         flex-wrap: wrap;
@@ -240,7 +242,7 @@
         font-family: inherit;
         font-size: 13.5px;
         font-weight: 600;
-        padding: 9px 15px;
+        padding: 9px 14px;
         border-radius: 11px;
         cursor: pointer;
         transition: all 0.2s ease;
@@ -260,7 +262,8 @@
       .nav-controls {
         display: flex;
         align-items: center;
-        gap: 10px;
+        gap: 8px;
+        flex-wrap: wrap;
       }
 
       .icon-pill-btn {
@@ -283,17 +286,42 @@
         border-color: var(--accent);
       }
 
-      .app-install-btn {
-        background: var(--accent-soft);
-        border-color: var(--border-strong);
-        color: var(--accent);
+      .login-pill-btn {
+        background: linear-gradient(135deg, var(--accent), var(--accent-2));
+        border: none;
+        color: #04101d;
+        font-family: inherit;
+        font-size: 12.5px;
+        font-weight: 800;
+        padding: 9px 14px;
+        border-radius: 12px;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
       }
 
-      /* CONTENEDOR PRINCIPAL AIREADO */
+      .user-session-chip {
+        background: var(--accent-soft);
+        border: 1px solid var(--border-strong);
+        color: var(--ink);
+        font-size: 12px;
+        font-weight: 700;
+        padding: 7px 12px;
+        border-radius: 12px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        cursor: pointer;
+      }
+
+      /* =========================================================
+         CONTENEDOR Y BANNER DE FERIADOS EDITABLE
+      ========================================================= */
       .container {
-        max-width: 1240px;
+        max-width: 1260px;
         margin: 0 auto;
-        padding: 32px 22px 72px;
+        padding: 28px 20px 72px;
       }
 
       .view-panel {
@@ -316,11 +344,31 @@
         }
       }
 
-      /* CARTEL CONTEXTUAL EXPLICATIVO EN CADA SECCIÓN */
+      .holiday-alert-banner {
+        border-radius: 18px;
+        padding: 15px 22px;
+        margin-bottom: 24px;
+        background: linear-gradient(
+          135deg,
+          var(--amber-soft),
+          var(--glass-strong)
+        );
+        border: 1px solid rgba(251, 191, 36, 0.45);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+
+      .holiday-alert-banner.hidden {
+        display: none;
+      }
+
       .section-purpose-banner {
         border-radius: 20px;
         padding: 20px 24px;
-        margin-bottom: 32px;
+        margin-bottom: 28px;
         border: 1px solid var(--border-strong);
         background: linear-gradient(135deg, var(--accent-soft), var(--glass));
         display: flex;
@@ -353,7 +401,7 @@
       .section-purpose-banner p {
         font-size: 14px;
         color: var(--muted);
-        max-width: 820px;
+        max-width: 840px;
       }
 
       /* BOTONES */
@@ -364,7 +412,7 @@
         font-family: inherit;
         font-size: 14px;
         font-weight: 700;
-        padding: 13px 22px;
+        padding: 12px 20px;
         border-radius: 13px;
         cursor: pointer;
         display: inline-flex;
@@ -389,7 +437,7 @@
         font-family: inherit;
         font-size: 14px;
         font-weight: 600;
-        padding: 13px 20px;
+        padding: 12px 18px;
         border-radius: 13px;
         cursor: pointer;
         display: inline-flex;
@@ -405,25 +453,25 @@
       }
 
       /* =========================================================
-         SECCIÓN 1: INICIO (100% LANDING PAGE VIDRIADA)
+         INICIO: HERO, HORARIOS Y CALENDARIO CON CUPOS
       ========================================================= */
       .hero-grid {
         display: grid;
         grid-template-columns: 1.2fr 0.8fr;
-        gap: 28px;
-        margin-bottom: 36px;
+        gap: 26px;
+        margin-bottom: 34px;
         align-items: stretch;
       }
 
       .hero-main {
         border-radius: 26px;
-        padding: 40px 36px;
+        padding: 38px 34px;
         position: relative;
         overflow: hidden;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        gap: 26px;
+        gap: 24px;
       }
 
       .hero-bg-photo {
@@ -464,10 +512,10 @@
       }
 
       .hero-main h1 {
-        font-size: clamp(2.1rem, 4.2vw, 3.3rem);
+        font-size: clamp(2.1rem, 4.1vw, 3.2rem);
         font-weight: 700;
         line-height: 1.08;
-        margin-top: 16px;
+        margin-top: 14px;
       }
 
       .hero-main h1 span {
@@ -480,7 +528,7 @@
         color: var(--muted);
         font-size: 15.5px;
         max-width: 580px;
-        margin-top: 14px;
+        margin-top: 12px;
       }
 
       .hero-cta-row {
@@ -489,14 +537,13 @@
         gap: 12px;
       }
 
-      /* TARJETA QUIÉNES SOMOS + HORARIOS SEMANALES */
       .hours-panel {
         border-radius: 26px;
-        padding: 32px 28px;
+        padding: 30px 26px;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        gap: 20px;
+        gap: 18px;
         border: 1px solid var(--border-strong);
       }
 
@@ -513,20 +560,20 @@
 
       .hours-panel h2 {
         font-size: 24px;
-        margin-top: 6px;
+        margin-top: 4px;
       }
 
       .schedule-list {
         display: flex;
         flex-direction: column;
-        gap: 12px;
+        gap: 10px;
       }
 
       .schedule-item {
         background: var(--glass-subtle);
         border: 1px solid var(--border);
         border-radius: 14px;
-        padding: 13px 16px;
+        padding: 12px 15px;
         display: flex;
         justify-content: space-between;
         align-items: center;
@@ -541,18 +588,18 @@
 
       .schedule-item strong {
         font-family: "Space Grotesk", sans-serif;
-        font-size: 15px;
+        font-size: 14.5px;
         color: var(--ink);
       }
 
       .contact-generic-grid {
         display: grid;
         grid-template-columns: 1fr;
-        gap: 8px;
+        gap: 7px;
         background: var(--glass-subtle);
         border: 1px solid var(--border);
         border-radius: 14px;
-        padding: 14px 16px;
+        padding: 13px 15px;
         font-size: 13px;
       }
 
@@ -566,17 +613,16 @@
         color: var(--muted);
       }
 
-      /* BLOQUE QUIÉNES SOMOS / INSTALACIONES */
       .about-strip {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-        gap: 22px;
-        margin-bottom: 40px;
+        gap: 20px;
+        margin-bottom: 36px;
       }
 
       .about-card {
         border-radius: 22px;
-        padding: 26px;
+        padding: 24px;
         display: flex;
         flex-direction: column;
         gap: 10px;
@@ -595,20 +641,10 @@
         font-size: 20px;
       }
 
-      .about-card h3 {
-        font-size: 19px;
-      }
-
-      .about-card p {
-        font-size: 13.5px;
-        color: var(--muted);
-      }
-
-      /* CALENDARIO SEMANAL DE CLASES (ESTILO SMARTMENU) */
       .section-block {
         border-radius: 26px;
-        padding: 32px;
-        margin-bottom: 40px;
+        padding: 30px;
+        margin-bottom: 36px;
       }
 
       .block-header {
@@ -617,11 +653,11 @@
         align-items: flex-end;
         gap: 16px;
         flex-wrap: wrap;
-        margin-bottom: 24px;
+        margin-bottom: 22px;
       }
 
       .block-header h2 {
-        font-size: 27px;
+        font-size: 26px;
       }
 
       .block-header p {
@@ -671,7 +707,7 @@
 
       .timetable {
         width: 100%;
-        min-width: 780px;
+        min-width: 820px;
         border-collapse: collapse;
         background: var(--glass-subtle);
       }
@@ -683,24 +719,24 @@
         font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 0.05em;
-        padding: 15px 12px;
+        padding: 14px 10px;
         text-align: center;
         border-bottom: 1px solid var(--border);
         border-right: 1px solid var(--border);
       }
 
       .timetable th:first-child {
-        width: 100px;
+        width: 96px;
         color: var(--accent);
       }
 
       .timetable td {
-        padding: 10px;
+        padding: 9px;
         border-bottom: 1px solid var(--border);
         border-right: 1px solid var(--border);
         text-align: center;
         vertical-align: middle;
-        height: 64px;
+        height: 70px;
       }
 
       .hour-cell {
@@ -713,7 +749,7 @@
 
       .slot-btn {
         width: 100%;
-        padding: 9px 8px;
+        padding: 8px 7px;
         border-radius: 11px;
         border: 1px solid transparent;
         font-family: inherit;
@@ -737,7 +773,7 @@
       .slot-btn small {
         font-size: 10.5px;
         font-weight: 600;
-        opacity: 0.85;
+        opacity: 0.9;
       }
 
       .slot-funcional {
@@ -764,7 +800,7 @@
         opacity: 0.4;
       }
 
-      /* PROMOCIONES CUOTA MENSUAL Y ANUAL */
+      /* PRICING */
       .pricing-grid {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -773,11 +809,11 @@
 
       .price-card {
         border-radius: 24px;
-        padding: 30px 28px;
+        padding: 28px 26px;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        gap: 20px;
+        gap: 18px;
         position: relative;
       }
 
@@ -844,17 +880,18 @@
       }
 
       /* =========================================================
-         SECCIÓN 2: PANEL CLIENTE / ADMIN
+         PANEL OPERATIVO POR ROL (CLIENTE / TRAINER / EMPLEADO / ADMIN)
       ========================================================= */
       .role-switch-bar {
-        display: inline-flex;
+        display: flex;
         background: var(--glass-strong);
         border: 1px solid var(--border);
         border-radius: 16px;
         padding: 6px;
-        gap: 8px;
-        margin-bottom: 28px;
+        gap: 6px;
+        margin-bottom: 26px;
         flex-wrap: wrap;
+        width: fit-content;
       }
 
       .role-tab-btn {
@@ -862,9 +899,9 @@
         border: none;
         color: var(--muted);
         font-family: inherit;
-        font-size: 14px;
+        font-size: 13.5px;
         font-weight: 700;
-        padding: 11px 20px;
+        padding: 10px 16px;
         border-radius: 12px;
         cursor: pointer;
         transition: all 0.2s ease;
@@ -886,35 +923,34 @@
       .two-col-grid {
         display: grid;
         grid-template-columns: 1fr 1fr;
-        gap: 28px;
+        gap: 26px;
         align-items: start;
       }
 
       .panel-card {
         border-radius: 24px;
-        padding: 30px;
+        padding: 28px;
       }
 
       .panel-card h3 {
-        font-size: 22px;
+        font-size: 21px;
         margin-bottom: 6px;
       }
 
       .panel-sub {
         color: var(--muted);
         font-size: 14px;
-        margin-bottom: 22px;
+        margin-bottom: 20px;
       }
 
-      /* TARJETA ESTADO DE CUOTA DEL CLIENTE */
       .quota-status-card {
         border-radius: 22px;
-        padding: 24px 28px;
-        margin-bottom: 28px;
+        padding: 22px 26px;
+        margin-bottom: 26px;
         display: flex;
         justify-content: space-between;
         align-items: center;
-        gap: 20px;
+        gap: 18px;
         flex-wrap: wrap;
         border: 1px solid var(--border-strong);
       }
@@ -944,13 +980,13 @@
       .form-grid {
         display: grid;
         grid-template-columns: 1fr 1fr;
-        gap: 16px;
+        gap: 15px;
       }
 
       .form-group {
         display: flex;
         flex-direction: column;
-        gap: 7px;
+        gap: 6px;
       }
 
       .form-group.full {
@@ -958,7 +994,7 @@
       }
 
       .form-group label {
-        font-size: 12px;
+        font-size: 11.5px;
         font-weight: 700;
         color: var(--muted);
         text-transform: uppercase;
@@ -971,7 +1007,7 @@
         color: var(--ink);
         font-family: inherit;
         font-size: 14px;
-        padding: 12px 14px;
+        padding: 11px 14px;
         border-radius: 13px;
         outline: none;
       }
@@ -990,7 +1026,7 @@
         background: var(--glass-subtle);
         border: 1px solid var(--border);
         border-radius: 15px;
-        padding: 15px 18px;
+        padding: 14px 17px;
         display: flex;
         justify-content: space-between;
         align-items: center;
@@ -1019,17 +1055,43 @@
         cursor: pointer;
       }
 
-      /* ADMIN DASHBOARD KPIs & TABLA */
+      /* RUTINAS POR DÍA */
+      .routine-day-tabs {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 16px;
+        flex-wrap: wrap;
+      }
+
+      .routine-day-pill {
+        background: var(--glass-subtle);
+        border: 1px solid var(--border);
+        color: var(--muted);
+        font-family: inherit;
+        font-size: 12.5px;
+        font-weight: 700;
+        padding: 7px 14px;
+        border-radius: 10px;
+        cursor: pointer;
+      }
+
+      .routine-day-pill.active {
+        background: var(--accent-soft);
+        border-color: var(--border-strong);
+        color: var(--accent);
+      }
+
+      /* KPIs & TABLAS */
       .kpi-grid {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
         gap: 18px;
-        margin-bottom: 28px;
+        margin-bottom: 26px;
       }
 
       .kpi-box {
         border-radius: 22px;
-        padding: 22px 24px;
+        padding: 20px 22px;
       }
 
       .kpi-box span {
@@ -1041,7 +1103,7 @@
       .kpi-box strong {
         display: block;
         font-family: "Space Grotesk", sans-serif;
-        font-size: 32px;
+        font-size: 30px;
         font-weight: 700;
         margin-top: 6px;
       }
@@ -1063,7 +1125,7 @@
       }
 
       .members-table td {
-        padding: 13px 10px;
+        padding: 12px 10px;
         border-bottom: 1px solid var(--border);
         vertical-align: middle;
       }
@@ -1171,13 +1233,13 @@
       }
 
       /* =========================================================
-         SECCIÓN 3: PUNTOS Y RANKING
+         PUNTOS Y RANKING
       ========================================================= */
       .rules-grid {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
         gap: 20px;
-        margin-bottom: 36px;
+        margin-bottom: 34px;
       }
 
       .rule-card {
@@ -1201,7 +1263,7 @@
         color: var(--accent);
         border: 1px solid var(--border-strong);
         font-family: "Space Grotesk", sans-serif;
-        font-size: 15px;
+        font-size: 14px;
         font-weight: 700;
         padding: 5px 12px;
         border-radius: 999px;
@@ -1228,15 +1290,15 @@
       .podium-grid {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
-        gap: 16px;
-        margin-bottom: 24px;
+        gap: 14px;
+        margin-bottom: 22px;
       }
 
       .podium-card {
         background: var(--glass-subtle);
         border: 1px solid var(--border);
         border-radius: 20px;
-        padding: 20px 14px;
+        padding: 18px 12px;
         text-align: center;
       }
 
@@ -1250,8 +1312,8 @@
       }
 
       .podium-card img {
-        width: 58px;
-        height: 58px;
+        width: 56px;
+        height: 56px;
         border-radius: 50%;
         object-fit: cover;
         border: 2px solid var(--accent);
@@ -1259,7 +1321,7 @@
       }
 
       /* =========================================================
-         SECCIÓN 4: COMUNIDAD SEGURA (SIN MENSAJES PRIVADOS)
+         COMUNIDAD SEGURA
       ========================================================= */
       .safety-pill {
         display: inline-flex;
@@ -1272,7 +1334,7 @@
         font-weight: 700;
         padding: 8px 14px;
         border-radius: 12px;
-        margin-bottom: 24px;
+        margin-bottom: 22px;
       }
 
       .feed-list {
@@ -1339,7 +1401,7 @@
       }
 
       /* =========================================================
-         BLOQUE OFICIAL DE CONTACTO SMARTMENU + FRANJA LEGAL
+         FOOTER SMARTMENU + FRANJA LEGAL
       ========================================================= */
       .smartmenu-cta-footer {
         margin-top: 48px;
@@ -1349,12 +1411,12 @@
       }
 
       .sm-footer-inner {
-        max-width: 1240px;
+        max-width: 1260px;
         margin: 0 auto;
-        padding: 40px 22px 28px;
+        padding: 38px 20px 26px;
         display: flex;
         flex-direction: column;
-        gap: 24px;
+        gap: 22px;
       }
 
       .sm-value-banner {
@@ -1424,17 +1486,19 @@
         line-height: 1.55;
       }
 
-      /* MODAL INSTALAR APP (PWA) */
+      /* =========================================================
+         MODALES (LOGIN POR ROLES + INSTALAR APP PWA)
+      ========================================================= */
       .modal-backdrop {
         position: fixed;
         inset: 0;
-        background: rgba(2, 6, 23, 0.72);
+        background: rgba(2, 6, 23, 0.78);
         backdrop-filter: blur(8px);
         display: none;
         align-items: center;
         justify-content: center;
         padding: 18px;
-        z-index: 200;
+        z-index: 250;
       }
 
       .modal-backdrop.open {
@@ -1442,13 +1506,50 @@
       }
 
       .modal-box {
-        max-width: 450px;
+        max-width: 480px;
         width: 100%;
         border-radius: 24px;
         padding: 28px;
         background: var(--glass-strong);
         border: 1px solid var(--border-strong);
         box-shadow: var(--shadow);
+        max-height: 92vh;
+        overflow-y: auto;
+      }
+
+      .quick-roles-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-top: 12px;
+      }
+
+      .quick-role-card {
+        background: var(--glass-subtle);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 12px;
+        text-align: left;
+        cursor: pointer;
+        color: var(--ink);
+        font-family: inherit;
+        transition: border-color 0.15s ease;
+      }
+
+      .quick-role-card:hover {
+        border-color: var(--accent);
+      }
+
+      .quick-role-card strong {
+        display: block;
+        font-size: 13.5px;
+      }
+
+      .quick-role-card span {
+        display: block;
+        font-size: 11px;
+        color: var(--muted);
+        margin-top: 2px;
       }
 
       .step-card {
@@ -1505,13 +1606,14 @@
           font-size: 12px;
         }
         .hero-main {
-          padding: 28px 22px;
+          padding: 26px 20px;
         }
         .section-block,
         .panel-card {
-          padding: 22px 18px;
+          padding: 20px 16px;
         }
-        .form-grid {
+        .form-grid,
+        .quick-roles-grid {
           grid-template-columns: 1fr;
         }
       }
@@ -1544,7 +1646,7 @@
             data-view="panel"
             onclick="switchView('panel')"
           >
-            Panel Cliente / Admin
+            Panel Operativo
           </button>
           <button
             class="nav-btn"
@@ -1564,11 +1666,18 @@
 
         <div class="nav-controls">
           <button
-            class="icon-pill-btn app-install-btn"
+            class="login-pill-btn"
+            id="navLoginBtn"
+            onclick="openLoginModal()"
+          >
+            🔐 Ingresar / Roles
+          </button>
+          <button
+            class="icon-pill-btn"
             onclick="openInstallModal()"
             title="Descargar como App en Android o iPhone"
           >
-            📲 Instalar App
+            📲 App
           </button>
           <button
             class="icon-pill-btn"
@@ -1583,8 +1692,33 @@
     </header>
 
     <main class="container">
+      <!-- CARTEL DE FERIADO / AVISO ESPECIAL (EDITABLE DESDE ADMIN / EMPLEADO) -->
+      <div id="holidayBanner" class="holiday-alert-banner">
+        <div style="display: flex; align-items: center; gap: 12px">
+          <span style="font-size: 22px">📢</span>
+          <div>
+            <strong id="holidayTitle" style="font-size: 14.5px">
+              Aviso Especial / Feriado: Horario reducido de 09:00 a 21:00 hs
+            </strong>
+            <p id="holidayDesc" style="font-size: 12.5px; color: var(--muted)">
+              Sala de musculación abierta con instructores de guardia. Clases
+              grupales sujetas a reserva previa.
+            </p>
+          </div>
+        </div>
+        <button
+          class="icon-pill-btn"
+          onclick="
+            switchView('panel');
+            switchSubRole('admin');
+          "
+        >
+          ✏️ Editar Aviso
+        </button>
+      </div>
+
       <!-- =========================================================
-           VISTA 1: INICIO (100% LANDING PAGE / VIDRIERA DEL GIMNASIO)
+           VISTA 1: INICIO (LANDING PAGE DEL GIMNASIO)
       ========================================================= -->
       <section id="view-inicio" class="view-panel active">
         <div class="section-purpose-banner">
@@ -1596,9 +1730,9 @@
             <p>
               Es la carta de presentación 24/7 de tu gimnasio. Sirve para
               mostrar quiénes son, sus instalaciones, los horarios de apertura
-              semanal, el calendario interactivo de clases y las promociones de
-              cuotas mensuales o anuales para atraer nuevos socios sin depender
-              de mensajes repetitivos.
+              semanal, el calendario interactivo de clases con cupos en vivo y
+              las promociones de cuotas mensuales o anuales para atraer nuevos
+              socios sin mensajes repetitivos.
             </p>
           </div>
         </div>
@@ -1623,8 +1757,8 @@
               <p class="hero-desc">
                 Somos <strong>SMART MENU GYM</strong>, un centro de
                 entrenamiento moderno diseñado para que alcances tus objetivos
-                con equipamiento de primer nivel, seguimiento de profesores en
-                sala y clases grupales dinámicas en un ambiente motivador.
+                con equipamiento de primer nivel, rutinas personalizadas por
+                profesores en sala y clases grupales con cupo controlado.
               </p>
             </div>
 
@@ -1637,17 +1771,10 @@
                     .scrollIntoView({ behavior: 'smooth' })
                 "
               >
-                📅 Ver Calendario de Clases
+                📅 Reservar Turno Online
               </button>
-              <button
-                class="btn-glass"
-                onclick="
-                  document
-                    .getElementById('planes-promos')
-                    .scrollIntoView({ behavior: 'smooth' })
-                "
-              >
-                💎 Promociones de Cuotas
+              <button class="btn-glass" onclick="openLoginModal()">
+                🔐 Ingresar con mi Perfil
               </button>
             </div>
           </div>
@@ -1699,39 +1826,39 @@
           </aside>
         </div>
 
-        <!-- QUIÉNES SOMOS: PILARES DEL GIMNASIO -->
+        <!-- PILARES DEL GIMNASIO -->
         <div class="about-strip">
           <div class="about-card glass-panel">
             <div class="about-icon">🏋️</div>
-            <h3>Sala de Musculación</h3>
+            <h3>Sala de Musculación & Rutinas</h3>
             <p>
-              Máquinas biomecánicas, zona de peso libre y profesores disponibles
-              en todo el horario de apertura.
+              Máquinas biomecánicas, zona de peso libre y rutinas cargadas por
+              tu Personal Trainer directamente en tu perfil.
             </p>
           </div>
           <div class="about-card glass-panel">
             <div class="about-icon">⚡</div>
-            <h3>Clases Grupales</h3>
+            <h3>Clases Grupales con Cupo</h3>
             <p>
-              Funcional, HIIT, Boxeo Recreativo y Gap incluidos en tus planes
-              con reserva rápida desde tu celular.
+              Funcional, HIIT, Boxeo Recreativo y GAP incluidos en tus planes
+              con reserva rápida y cierre automático al completarse.
             </p>
           </div>
           <div class="about-card glass-panel">
             <div class="about-icon">🥤</div>
-            <h3>Barra Saludable & Confort</h3>
+            <h3>Barra Saludable & Puntos</h3>
             <p>
-              Vestuarios equipados, duchas, estacionamiento para bicis y tienda
-              interna de hidratación y suplementos.
+              Vestuarios equipados, duchas, estacionamiento para bicis y
+              acumulación de puntos por cada compra en recepción.
             </p>
           </div>
         </div>
 
-        <!-- CALENDARIO SEMANAL DE CLASES (ESTILO SMARTMENU) -->
+        <!-- CALENDARIO SEMANAL DE CLASES -->
         <div id="calendario-clases" class="section-block glass-panel">
           <div class="block-header">
             <div>
-              <h2>Calendario Semanal de Clases</h2>
+              <h2>Calendario Semanal de Clases y Cupos</h2>
               <p>
                 Hacé clic en cualquier horario del calendario para ir directo a
                 reservar tu lugar.
@@ -1764,7 +1891,7 @@
           </div>
         </div>
 
-        <!-- PROMOCIONES DE CUOTA MENSUAL Y ANUAL CON DESCUENTO -->
+        <!-- PROMOCIONES DE CUOTAS -->
         <div
           id="planes-promos"
           class="section-block glass-panel"
@@ -1803,7 +1930,7 @@
               <ul class="price-features">
                 <li><span>✓</span> Musculación libre Lun a Dom</li>
                 <li><span>✓</span> Clases grupales incluidas</li>
-                <li><span>✓</span> Acceso a App de reservas y puntos</li>
+                <li><span>✓</span> Acceso a App de rutinas y puntos</li>
               </ul>
               <button class="btn-glass" onclick="switchView('panel')">
                 Elegir Plan Mensual
@@ -1869,47 +1996,66 @@
       </section>
 
       <!-- =========================================================
-           VISTA 2: PANEL CLIENTE / ADMIN
+           VISTA 2: PANEL OPERATIVO (4 ROLES DEL LOGIN)
       ========================================================= -->
       <section id="view-panel" class="view-panel">
         <div class="section-purpose-banner">
           <div>
             <span class="purpose-badge"
-              >Sección 2 · Gestión Diaria para Alumnos y Dueños</span
+              >Sección 2 · Sistema Multi-Rol con Permisos</span
             >
-            <h3>¿Para qué sirve el Panel Cliente / Admin?</h3>
+            <h3>¿Para qué sirve el Panel Operativo por Roles?</h3>
             <p>
-              Para el <strong>cliente</strong>, es su agenda ordenada donde
-              reserva clases en segundos, revisa qué clases tiene en la semana y
-              controla cuándo vence su cuota. Para el
-              <strong>administrador</strong>, es el tablero centralizado para
-              ver todos sus socios, detectar cuotas por vencer para enviar
-              recordatorios, controlar anotados por clase y organizar al
-              personal y profesores.
+              Cada usuario ingresa con su perfil y ve únicamente sus
+              herramientas: el <strong>Cliente</strong> revisa su rutina y
+              reserva turnos; el <strong>Personal Trainer</strong> arma y edita
+              rutinas por día; el <strong>Empleado</strong> acredita puntos por
+              compras en barra y gestiona feriados; y
+              <strong>Administración</strong> controla cuotas, altas y todo el
+              gimnasio.
             </p>
           </div>
+          <button class="btn-glass" onclick="openLoginModal()">
+            🔐 Cambiar Usuario / Login
+          </button>
         </div>
 
+        <!-- SELECTOR RÁPIDO DE LOS 4 ROLES -->
         <div class="role-switch-bar">
           <button
             class="role-tab-btn active"
             id="btnRoleClient"
             onclick="switchSubRole('client')"
           >
-            👤 Vista Cliente (Mi Día a Día)
+            👤 Cliente (Socio)
+          </button>
+          <button
+            class="role-tab-btn"
+            id="btnRoleTrainer"
+            onclick="switchSubRole('trainer')"
+          >
+            🏋️ Personal Trainer
+          </button>
+          <button
+            class="role-tab-btn"
+            id="btnRoleStaff"
+            onclick="switchSubRole('staff')"
+          >
+            🧾 Empleado / Recepción
           </button>
           <button
             class="role-tab-btn"
             id="btnRoleAdmin"
             onclick="switchSubRole('admin')"
           >
-            🛠️ Vista Admin (Control del Gimnasio)
+            🛠️ Administración (Dueño)
           </button>
         </div>
 
-        <!-- SUB-VISTA A: PANEL DEL CLIENTE -->
+        <!-- =====================================================
+             ROL 1: CLIENTE (CUOTA + RUTINA + RESERVAS)
+        ====================================================== -->
         <div id="subpanel-client" class="subpanel active">
-          <!-- ESTADO DE CUOTA DEL CLIENTE -->
           <div class="quota-status-card glass-panel">
             <div style="display: flex; align-items: center; gap: 16px">
               <img
@@ -1920,8 +2066,9 @@
               <div>
                 <h3 style="font-size: 20px">Hola, Valentina Morales</h3>
                 <p style="font-size: 13.5px; color: var(--muted)">
-                  Plan Activo: <strong>Pase Libre Mensual</strong> · Próximo
-                  vencimiento: <strong>10/12/2026</strong>
+                  Plan: <strong>Pase Libre Mensual</strong> · Profe asignado:
+                  <strong>Prof. Lucas Méndez</strong> · Vence:
+                  <strong>10/12/2026</strong>
                 </p>
               </div>
             </div>
@@ -1947,13 +2094,40 @@
             </div>
           </div>
 
+          <!-- MI RUTINA PERSONALIZADA (SOLO LECTURA PARA CLIENTE, EDITABLE POR TRAINER) -->
+          <div class="panel-card glass-panel" style="margin-bottom: 26px">
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 12px;
+                flex-wrap: wrap;
+                margin-bottom: 12px;
+              "
+            >
+              <div>
+                <h3>Mi Rutina de Entrenamiento Asignada</h3>
+                <p class="panel-sub" style="margin-bottom: 0">
+                  Cargada por tu Personal Trainer. (Para modificarla, ingresá
+                  como Personal Trainer).
+                </p>
+              </div>
+              <button class="icon-pill-btn" onclick="switchSubRole('trainer')">
+                🏋️ Probar edición como Trainer
+              </button>
+            </div>
+
+            <div class="routine-day-tabs" id="clientRoutineTabs"></div>
+            <div class="booked-list" id="clientRoutineList"></div>
+          </div>
+
           <div class="two-col-grid">
             <!-- RESERVAR CLASE -->
             <div class="panel-card glass-panel">
               <h3>Reservar Turno de Clase</h3>
               <p class="panel-sub">
-                Elegí disciplina, día y horario. Se guarda al instante en tu
-                agenda semanal y en el panel del profesor.
+                Elegí disciplina, día y horario. Descuenta cupo en tiempo real.
               </p>
 
               <form class="form-grid" onsubmit="handleBookingSubmit(event)">
@@ -2036,7 +2210,188 @@
           </div>
         </div>
 
-        <!-- SUB-VISTA B: PANEL DEL ADMIN -->
+        <!-- =====================================================
+             ROL 2: PERSONAL TRAINER (EDICIÓN DE RUTINAS)
+        ====================================================== -->
+        <div id="subpanel-trainer" class="subpanel">
+          <div class="two-col-grid">
+            <div class="panel-card glass-panel">
+              <h3>Editor de Rutinas · Prof. Lucas Méndez</h3>
+              <p class="panel-sub">
+                Agregá ejercicios a la rutina de
+                <strong>Valentina Morales</strong>. Se reflejan al instante en
+                su perfil de Cliente.
+              </p>
+
+              <form class="form-grid" onsubmit="addExerciseToRoutine(event)">
+                <div class="form-group">
+                  <label for="trainerDaySelect">Día de Rutina</label>
+                  <select class="glass-input" id="trainerDaySelect">
+                    <option value="Día 1 · Tren Inferior">
+                      Día 1 · Tren Inferior
+                    </option>
+                    <option value="Día 2 · Empuje y Core">
+                      Día 2 · Empuje y Core
+                    </option>
+                    <option value="Día 3 · Tracción y Cardio">
+                      Día 3 · Tracción y Cardio
+                    </option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="exNameInput">Ejercicio</label>
+                  <input
+                    class="glass-input"
+                    type="text"
+                    id="exNameInput"
+                    placeholder="Ej: Sentadilla con barra"
+                    required
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="exSetsInput">Series x Repeticiones</label>
+                  <input
+                    class="glass-input"
+                    type="text"
+                    id="exSetsInput"
+                    placeholder="Ej: 4 x 12 reps"
+                    required
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="exNoteInput">Peso / Observación</label>
+                  <input
+                    class="glass-input"
+                    type="text"
+                    id="exNoteInput"
+                    placeholder="Ej: 40 kg · Descanso 90s"
+                  />
+                </div>
+
+                <div class="form-group full">
+                  <button type="submit" class="btn-solid">
+                    + Guardar Ejercicio en Rutina del Socio
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <div class="panel-card glass-panel">
+              <h3>Rutina Actual del Alumno (Vista Trainer)</h3>
+              <p class="panel-sub">
+                Podés quitar o actualizar ejercicios cargados por día.
+              </p>
+              <div class="booked-list" id="trainerRoutineList"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- =====================================================
+             ROL 3: EMPLEADO / RECEPCIÓN (PUNTOS + FERIADOS)
+        ====================================================== -->
+        <div id="subpanel-staff" class="subpanel">
+          <div class="two-col-grid">
+            <div class="panel-card glass-panel">
+              <h3>Acreditar Puntos por Compra en Recepción</h3>
+              <p class="panel-sub">
+                Registrá compras en barra o acciones del socio y sumale puntos
+                en vivo.
+              </p>
+
+              <form class="form-grid" onsubmit="creditReceptionPoints(event)">
+                <div class="form-group full">
+                  <label for="staffMemberSelect">Seleccionar Socio</label>
+                  <select class="glass-input" id="staffMemberSelect">
+                    <option value="Valentina Morales">
+                      Valentina Morales (Cuenta Demo Activa)
+                    </option>
+                    <option value="Martín Sosa">Martín Sosa</option>
+                    <option value="Camila Herrera">Camila Herrera</option>
+                    <option value="Facundo Ruiz">Facundo Ruiz</option>
+                  </select>
+                </div>
+
+                <div class="form-group full">
+                  <label for="staffConceptSelect"
+                    >Concepto / Producto en Barra</label
+                  >
+                  <select class="glass-input" id="staffConceptSelect">
+                    <option value="10|Compra Agua Mineral 500ml ($2.000)">
+                      💧 Agua Mineral 500ml ($2.000) → +10 pts
+                    </option>
+                    <option value="20|Bebida Isotónica / Energizante ($4.500)">
+                      ⚡ Bebida Isotónica ($4.500) → +20 pts
+                    </option>
+                    <option value="35|Shaker / Accesorio Gym ($25.000)">
+                      🧴 Shaker / Accesorio ($25.000) → +35 pts
+                    </option>
+                    <option value="70|Proteína Whey 1 kg ($100.000)">
+                      🥤 Proteína Whey 1 kg ($100.000) → +70 pts
+                    </option>
+                    <option value="100|Pago de Cuota en Término">
+                      💳 Pago de Cuota al Día → +100 pts
+                    </option>
+                  </select>
+                </div>
+
+                <div class="form-group full">
+                  <button type="submit" class="btn-solid">
+                    ✓ Acreditar Puntos al Socio
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <div class="panel-card glass-panel">
+              <h3>Cartel de Feriados y Avisos Rápidos</h3>
+              <p class="panel-sub">
+                Activá o editá el aviso visible en la portada de Inicio.
+              </p>
+
+              <form class="form-grid" onsubmit="saveHolidayConfig(event)">
+                <div class="form-group full">
+                  <label for="holidayTitleInput">Título del Aviso</label>
+                  <input
+                    class="glass-input"
+                    type="text"
+                    id="holidayTitleInput"
+                    value="Aviso Especial / Feriado: Horario reducido de 09:00 a 21:00 hs"
+                    required
+                  />
+                </div>
+                <div class="form-group full">
+                  <label for="holidayDescInput">Detalle</label>
+                  <input
+                    class="glass-input"
+                    type="text"
+                    id="holidayDescInput"
+                    value="Sala de musculación abierta con instructores de guardia. Clases grupales sujetas a reserva previa."
+                    required
+                  />
+                </div>
+                <div class="form-group">
+                  <button type="submit" class="btn-solid">Guardar Aviso</button>
+                </div>
+                <div class="form-group">
+                  <button
+                    type="button"
+                    class="btn-glass"
+                    onclick="toggleHolidayActive()"
+                  >
+                    Mostrar / Ocultar Cartel
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- =====================================================
+             ROL 4: ADMINISTRACIÓN / DUEÑO (CONTROL TOTAL)
+        ====================================================== -->
         <div id="subpanel-admin" class="subpanel">
           <div class="kpi-grid">
             <div class="kpi-box glass-panel">
@@ -2061,8 +2416,51 @@
             </div>
           </div>
 
+          <!-- ALTA RÁPIDA DE NUEVO SOCIO -->
+          <div class="panel-card glass-panel" style="margin-bottom: 26px">
+            <h3>Alta Rápida de Nuevo Socio</h3>
+            <p class="panel-sub">
+              Registrá un nuevo cliente y activale su cuota al día al instante.
+            </p>
+            <form class="form-grid" onsubmit="addNewMember(event)">
+              <div class="form-group">
+                <label for="newMemberName">Nombre y Apellido</label>
+                <input
+                  class="glass-input"
+                  type="text"
+                  id="newMemberName"
+                  placeholder="Ej: Rodrigo Fernández"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="newMemberPlan">Plan Contratado</label>
+                <select class="glass-input" id="newMemberPlan">
+                  <option value="Pase Libre Mensual">Pase Libre Mensual</option>
+                  <option value="Plan Trimestral">Plan Trimestral</option>
+                  <option value="Pase Anual VIP">Pase Anual VIP</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="newMemberDue">Próximo Vencimiento</label>
+                <input
+                  class="glass-input"
+                  type="text"
+                  id="newMemberDue"
+                  value="07/01/2027"
+                  required
+                />
+              </div>
+              <div class="form-group" style="justify-content: flex-end">
+                <button type="submit" class="btn-solid">
+                  + Dar de Alta Socio
+                </button>
+              </div>
+            </form>
+          </div>
+
           <!-- TABLA DE CLIENTES Y VENCIMIENTOS -->
-          <div class="panel-card glass-panel" style="margin-bottom: 28px">
+          <div class="panel-card glass-panel" style="margin-bottom: 26px">
             <div
               style="
                 display: flex;
@@ -2076,8 +2474,8 @@
               <div>
                 <h3>Clientes del Gimnasio y Estado de Cuota</h3>
                 <p class="panel-sub" style="margin-bottom: 0">
-                  Controlá quién está al día, quién está por vencer y enviá un
-                  aviso automático con un clic.
+                  Tocá el estado para cambiarlo (Al día / Por vencer / Vencida)
+                  o enviá un recordatorio por WhatsApp.
                 </p>
               </div>
 
@@ -2110,12 +2508,11 @@
             </div>
           </div>
 
-          <!-- PERSONAL Y PROFESORES DE CLASE -->
+          <!-- PERSONAL Y PROFESORES -->
           <div class="panel-card glass-panel">
             <h3>Equipo de Profesores y Personal</h3>
             <p class="panel-sub">
-              Instructores asignados a sala y clases grupales con sus horarios
-              de turno.
+              Instructores y recepcionistas con acceso a sus respectivos roles.
             </p>
 
             <div class="staff-grid">
@@ -2127,7 +2524,7 @@
                 />
                 <div>
                   <strong>Prof. Lucas Méndez</strong>
-                  <span>Musculación & Fuerza</span>
+                  <span>Personal Trainer · Sala</span>
                   <small>Turno Mañana · 06:00 a 14:00 hs</small>
                 </div>
               </div>
@@ -2166,7 +2563,7 @@
                 />
                 <div>
                   <strong>Sofía Gómez</strong>
-                  <span>Recepción & Administración</span>
+                  <span>Empleado · Recepción</span>
                   <small>Turno Tarde · 14:00 a 22:00 hs</small>
                 </div>
               </div>
@@ -2176,7 +2573,7 @@
       </section>
 
       <!-- =========================================================
-           VISTA 3: PUNTOS Y RANKING
+           VISTA 3: PUNTOS Y RANKING (SEMANAL / MENSUAL / ANUAL)
       ========================================================= -->
       <section id="view-ranking" class="view-panel">
         <div class="section-purpose-banner">
@@ -2186,20 +2583,18 @@
             >
             <h3>¿Para qué sirve el Sistema de Puntos y Ranking?</h3>
             <p>
-              Poner desafíos y recompensas no solo motiva a los clientes a
-              entrenar más seguido:
+              Motiva a los socios a entrenar con constancia y
               <strong
-                >hace que tus propios socios generen movimiento constante en las
-                redes sociales del gimnasio, impulsen tu posicionamiento con
-                reseñas de 5 estrellas en Google, compren productos en tu barra
-                interna y paguen su cuota al día</strong
+                >genera movimiento real en las redes sociales del gimnasio,
+                reseñas de 5 estrellas en Google, compras en tu barra interna y
+                pagos de cuota al día</strong
               >
-              para sumar puntos.
+              con competencias semanales, mensuales y anuales.
             </p>
           </div>
         </div>
 
-        <!-- REGLAS DE PUNTUACIÓN Y EJEMPLOS DE PRODUCTOS -->
+        <!-- REGLAS DE PUNTUACIÓN -->
         <div class="rules-grid">
           <div class="rule-card glass-panel">
             <div>
@@ -2233,8 +2628,8 @@
               <p
                 style="font-size: 13.5px; color: var(--muted); margin-top: 4px"
               >
-                Calificando el gimnasio con 5 estrellas y dejando un comentario
-                positivo en Google Maps.
+                Calificando el gimnasio con 5 estrellas y comentario positivo en
+                Google Maps.
               </p>
             </div>
             <button
@@ -2255,8 +2650,8 @@
               <p
                 style="font-size: 13.5px; color: var(--muted); margin-top: 4px"
               >
-                Subiendo una foto entrenando en el gym por día (y +20 pts extra
-                por publicar un estado en Comunidad).
+                Subiendo una foto entrenando en el gym por día (+20 pts extra
+                por publicar estado en Comunidad).
               </p>
             </div>
             <button
@@ -2282,8 +2677,7 @@
                   margin-bottom: 10px;
                 "
               >
-                Los puntos varían según el valor del producto adquirido en el
-                gimnasio:
+                Acreditados desde recepción según el consumo del socio:
               </p>
               <div class="product-compare-box">
                 <div class="product-row">
@@ -2315,7 +2709,7 @@
           </div>
         </div>
 
-        <!-- TABLA DE POSICIONES Y BENEFICIOS -->
+        <!-- TABLA DE POSICIONES Y PREMIOS -->
         <div class="two-col-grid">
           <div class="panel-card glass-panel">
             <div
@@ -2323,17 +2717,43 @@
                 display: flex;
                 justify-content: space-between;
                 align-items: center;
+                gap: 12px;
+                flex-wrap: wrap;
                 margin-bottom: 16px;
               "
             >
               <div>
-                <h3>Ranking General del Mes</h3>
+                <h3 id="rankingHeading">Ranking General · Mensual</h3>
                 <p class="panel-sub" style="margin-bottom: 0">
-                  Tus puntos actuales:
+                  Tus puntos acumulados:
                   <strong id="userPointsDisplay" style="color: var(--accent)"
                     >420 pts</strong
                   >
                 </p>
+              </div>
+
+              <div class="routine-day-tabs" style="margin-bottom: 0">
+                <button
+                  class="routine-day-pill"
+                  id="tabRankSemanal"
+                  onclick="switchRankingPeriod('semanal')"
+                >
+                  Semanal
+                </button>
+                <button
+                  class="routine-day-pill active"
+                  id="tabRankMensual"
+                  onclick="switchRankingPeriod('mensual')"
+                >
+                  Mensual
+                </button>
+                <button
+                  class="routine-day-pill"
+                  id="tabRankAnual"
+                  onclick="switchRankingPeriod('anual')"
+                >
+                  Anual
+                </button>
               </div>
             </div>
 
@@ -2355,17 +2775,24 @@
           <div class="panel-card glass-panel">
             <h3>Beneficios y Premios Canjeables</h3>
             <p class="panel-sub">
-              Recompensas que incentivarán a tus socios a sumar puntos todo el
-              mes.
+              Premios por cierre de ranking y canjes directos en recepción.
             </p>
 
             <div class="booked-list">
               <div class="booked-item">
                 <div>
-                  <strong>🥇 1° Puesto del Mes · 50% OFF en Cuota</strong>
+                  <strong>🥇 Cierre Mensual · 50% OFF en Cuota</strong>
                   <span>Más remera oficial de SMART MENU GYM</span>
                 </div>
-                <span class="pts-badge">Top #1</span>
+                <span class="pts-badge">Top #1 Mes</span>
+              </div>
+
+              <div class="booked-item">
+                <div>
+                  <strong>🏆 Cierre Anual · 3 Meses Pase Libre Gratis</strong>
+                  <span>Para el socio con mayor constancia del año</span>
+                </div>
+                <span class="pts-badge">Top #1 Año</span>
               </div>
 
               <div class="booked-item">
@@ -2411,15 +2838,13 @@
             >
             <h3>¿Para qué sirve la Comunidad?</h3>
             <p>
-              Permite que los socios se conozcan, compartan su estado diario y
-              generen sentido de pertenencia.
+              Permite que los socios compartan su progreso diario y generen
+              sentido de pertenencia.
               <strong
                 >Por seguridad y privacidad, entre clientes no se pueden enviar
                 mensajes privados</strong
               >, pero sí pueden apoyarse tocando el botón
-              <strong>"👏 Motivar"</strong>. Además, acerca directamente los
-              mensajes y consejos de los dueños e instructores a todos los
-              alumnos.
+              <strong>«👏 Motivar»</strong>.
             </p>
           </div>
         </div>
@@ -2430,7 +2855,6 @@
         </div>
 
         <div class="two-col-grid">
-          <!-- MURO DE DUEÑOS E INSTRUCTORES -->
           <div class="panel-card glass-panel">
             <h3>Mensajes de Dirección e Instructores</h3>
             <p class="panel-sub">
@@ -2441,7 +2865,6 @@
             <div class="feed-list" id="staffFeedList"></div>
           </div>
 
-          <!-- MURO DIARIO DE CLIENTES -->
           <div class="panel-card glass-panel">
             <h3>Muro Diario de Socios (+20 pts por estado)</h3>
             <p class="panel-sub">
@@ -2551,7 +2974,6 @@
         </div>
       </div>
 
-      <!-- FRANJA LEGAL OBLIGATORIA EN EL BORDE INFERIOR -->
       <div class="legal-bottom-strip">
         <strong>PROPUESTA PRELIMINAR ILUSTRATIVA:</strong> Las imágenes,
         precios, horarios, ubicaciones y funciones exhibidas en esta
@@ -2564,6 +2986,113 @@
         <strong>SmartMenu® 2026.</strong>
       </div>
     </footer>
+
+    <!-- =========================================================
+         MODAL LOGIN MULTI-ROL (IGUAL A CG CENTER GYM)
+    ========================================================= -->
+    <div
+      class="modal-backdrop"
+      id="loginModal"
+      onclick="if (event.target === this) closeLoginModal();"
+    >
+      <div class="modal-box">
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+          "
+        >
+          <h3>Acceso al Sistema · Login</h3>
+          <button class="icon-pill-btn" onclick="closeLoginModal()">✕</button>
+        </div>
+        <p style="font-size: 13.5px; color: var(--muted); margin-top: 6px">
+          Ingresá con usuario y contraseña o tocá un perfil de prueba para
+          recorrer cada nivel de permisos al instante:
+        </p>
+
+        <form
+          onsubmit="handleLoginForm(event)"
+          style="
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 16px;
+          "
+        >
+          <div class="form-group">
+            <label for="loginRoleSelect">Perfil de Acceso</label>
+            <select
+              class="glass-input"
+              id="loginRoleSelect"
+              onchange="fillDemoCredentials()"
+            >
+              <option value="client">👤 Cliente / Socio</option>
+              <option value="trainer">🏋️ Personal Trainer</option>
+              <option value="staff">🧾 Empleado / Recepción</option>
+              <option value="admin">🛠️ Administración / Dueño</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="loginUser">Usuario o DNI</label>
+            <input
+              class="glass-input"
+              type="text"
+              id="loginUser"
+              value="valentina.socio"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="loginPass">Contraseña</label>
+            <input
+              class="glass-input"
+              type="password"
+              id="loginPass"
+              value="123456"
+              required
+            />
+          </div>
+
+          <button type="submit" class="btn-solid">🔐 Iniciar Sesión</button>
+        </form>
+
+        <div style="margin-top: 20px">
+          <span
+            style="
+              font-size: 11px;
+              font-weight: 700;
+              text-transform: uppercase;
+              letter-spacing: 0.06em;
+              color: var(--accent);
+            "
+          >
+            Acceso Directo Demo (1 Clic)
+          </span>
+
+          <div class="quick-roles-grid">
+            <button class="quick-role-card" onclick="loginAsRole('client')">
+              <strong>👤 Cliente / Socio</strong>
+              <span>Rutina, cuota y reservas</span>
+            </button>
+            <button class="quick-role-card" onclick="loginAsRole('trainer')">
+              <strong>🏋️ Personal Trainer</strong>
+              <span>Crear y editar rutinas</span>
+            </button>
+            <button class="quick-role-card" onclick="loginAsRole('staff')">
+              <strong>🧾 Empleado / Recepción</strong>
+              <span>Puntos barra y feriados</span>
+            </button>
+            <button class="quick-role-card" onclick="loginAsRole('admin')">
+              <strong>🛠️ Administración</strong>
+              <span>Cuotas, altas y control</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
 
     <!-- =========================================================
          MODAL INSTALAR APP PWA (ANDROID & IPHONE)
@@ -2622,7 +3151,7 @@
 
     <script>
       // =========================================================
-      // 1. PWA MANIFEST DINÁMICO (ANDROID & IPHONE)
+      // 1. PWA MANIFEST DINÁMICO
       // =========================================================
       (function setupDynamicPWA() {
         const manifest = {
@@ -2677,7 +3206,7 @@
       }
 
       // =========================================================
-      // 2. MODO CELESTE NOCTURNO (DEFAULT) / MODO CLARO
+      // 2. TEMA CELESTE NOCTURNO / CLARO
       // =========================================================
       function toggleTheme() {
         const html = document.documentElement;
@@ -2692,8 +3221,59 @@
       }
 
       // =========================================================
-      // 3. NAVEGACIÓN PRINCIPAL Y SUB-VISTAS CLIENTE / ADMIN
+      // 3. SISTEMA DE LOGIN Y NAVEGACIÓN POR ROLES
       // =========================================================
+      const ROLE_PROFILES = {
+        client: {
+          label: "👤 Valentina (Cliente)",
+          user: "valentina.socio",
+          toast: "Sesión iniciada como Cliente: Valentina Morales",
+        },
+        trainer: {
+          label: "🏋️ Prof. Lucas (Trainer)",
+          user: "lucas.trainer",
+          toast: "Sesión iniciada como Personal Trainer: Prof. Lucas Méndez",
+        },
+        staff: {
+          label: "🧾 Sofía (Recepción)",
+          user: "sofia.recepcion",
+          toast: "Sesión iniciada como Empleado / Recepción: Sofía Gómez",
+        },
+        admin: {
+          label: "🛠️ Dirección (Admin)",
+          user: "admin.smartmenu",
+          toast: "Sesión iniciada como Administración / Dueño",
+        },
+      };
+
+      function openLoginModal() {
+        document.getElementById("loginModal").classList.add("open");
+      }
+
+      function closeLoginModal() {
+        document.getElementById("loginModal").classList.remove("open");
+      }
+
+      function fillDemoCredentials() {
+        const role = document.getElementById("loginRoleSelect").value;
+        document.getElementById("loginUser").value = ROLE_PROFILES[role].user;
+      }
+
+      function handleLoginForm(e) {
+        e.preventDefault();
+        const role = document.getElementById("loginRoleSelect").value;
+        loginAsRole(role);
+      }
+
+      function loginAsRole(role) {
+        closeLoginModal();
+        switchView("panel");
+        switchSubRole(role);
+        document.getElementById("navLoginBtn").textContent =
+          ROLE_PROFILES[role].label;
+        showToast(ROLE_PROFILES[role].toast);
+      }
+
       function switchView(viewName) {
         document
           .querySelectorAll(".view-panel")
@@ -2709,23 +3289,28 @@
       }
 
       function switchSubRole(role) {
-        document
-          .getElementById("btnRoleClient")
-          .classList.toggle("active", role === "client");
-        document
-          .getElementById("btnRoleAdmin")
-          .classList.toggle("active", role === "admin");
-        document
-          .getElementById("subpanel-client")
-          .classList.toggle("active", role === "client");
-        document
-          .getElementById("subpanel-admin")
-          .classList.toggle("active", role === "admin");
+        const map = {
+          client: "btnRoleClient",
+          trainer: "btnRoleTrainer",
+          staff: "btnRoleStaff",
+          admin: "btnRoleAdmin",
+        };
+        Object.entries(map).forEach(([key, btnId]) => {
+          document
+            .getElementById(btnId)
+            .classList.toggle("active", key === role);
+          document
+            .getElementById("subpanel-" + key)
+            .classList.toggle("active", key === role);
+        });
+        document.getElementById("navLoginBtn").textContent =
+          ROLE_PROFILES[role].label;
         if (role === "admin") renderAdminPanel();
+        if (role === "trainer") renderRoutines();
       }
 
       // =========================================================
-      // 4. CALENDARIO SEMANAL DE CLASES (ESTILO SMARTMENU)
+      // 4. CALENDARIO SEMANAL DE CLASES CON CUPOS
       // =========================================================
       const DAYS = [
         "Lunes",
@@ -2744,26 +3329,31 @@
               name: "Musculación Guiada",
               type: "kick",
               coach: "Prof. Lucas",
+              spots: "11/15 cupos",
             },
             Martes: {
               name: "HIIT Cardio",
               type: "funcional",
               coach: "Prof. Camila",
+              spots: "9/15 cupos",
             },
             Miércoles: {
               name: "Musculación Guiada",
               type: "kick",
               coach: "Prof. Lucas",
+              spots: "12/15 cupos",
             },
             Jueves: {
               name: "HIIT Cardio",
               type: "funcional",
               coach: "Prof. Camila",
+              spots: "10/15 cupos",
             },
             Viernes: {
               name: "Musculación Guiada",
               type: "kick",
               coach: "Prof. Lucas",
+              spots: "8/15 cupos",
             },
             Sábado: null,
           },
@@ -2775,23 +3365,37 @@
               name: "Funcional",
               type: "funcional",
               coach: "Prof. Camila",
+              spots: "13/15 cupos",
             },
-            Martes: { name: "GAP & Core", type: "kick", coach: "Prof. Camila" },
+            Martes: {
+              name: "GAP & Core",
+              type: "kick",
+              coach: "Prof. Camila",
+              spots: "10/15 cupos",
+            },
             Miércoles: {
               name: "Funcional",
               type: "funcional",
               coach: "Prof. Camila",
+              spots: "14/15 cupos",
             },
-            Jueves: { name: "GAP & Core", type: "kick", coach: "Prof. Camila" },
+            Jueves: {
+              name: "GAP & Core",
+              type: "kick",
+              coach: "Prof. Camila",
+              spots: "11/15 cupos",
+            },
             Viernes: {
               name: "Funcional",
               type: "funcional",
               coach: "Prof. Camila",
+              spots: "12/15 cupos",
             },
             Sábado: {
               name: "Funcional",
               type: "funcional",
               coach: "Prof. Camila",
+              spots: "14/15 cupos",
             },
           },
         },
@@ -2803,18 +3407,21 @@
               name: "Musculación Guiada",
               type: "kick",
               coach: "Prof. Lucas",
+              spots: "7/15 cupos",
             },
             Miércoles: null,
             Jueves: {
               name: "Musculación Guiada",
               type: "kick",
               coach: "Prof. Lucas",
+              spots: "9/15 cupos",
             },
             Viernes: null,
             Sábado: {
               name: "Boxeo Recreativo",
               type: "boxeo",
               coach: "Prof. Martín",
+              spots: "10/12 cupos",
             },
           },
         },
@@ -2825,26 +3432,31 @@
               name: "Boxeo Recreativo",
               type: "boxeo",
               coach: "Prof. Martín",
+              spots: "11/12 cupos",
             },
             Martes: {
               name: "HIIT Cardio",
               type: "funcional",
               coach: "Prof. Camila",
+              spots: "12/15 cupos",
             },
             Miércoles: {
               name: "Boxeo Recreativo",
               type: "boxeo",
               coach: "Prof. Martín",
+              spots: "9/12 cupos",
             },
             Jueves: {
               name: "HIIT Cardio",
               type: "funcional",
               coach: "Prof. Camila",
+              spots: "13/15 cupos",
             },
             Viernes: {
               name: "Boxeo Recreativo",
               type: "boxeo",
               coach: "Prof. Martín",
+              spots: "10/12 cupos",
             },
             Sábado: null,
           },
@@ -2852,26 +3464,35 @@
         {
           hour: "19:00 hs",
           slots: {
-            Lunes: { name: "GAP & Core", type: "kick", coach: "Prof. Camila" },
+            Lunes: {
+              name: "GAP & Core",
+              type: "kick",
+              coach: "Prof. Camila",
+              spots: "12/15 cupos",
+            },
             Martes: {
               name: "Boxeo Recreativo",
               type: "boxeo",
               coach: "Prof. Martín",
+              spots: "11/12 cupos",
             },
             Miércoles: {
               name: "GAP & Core",
               type: "kick",
               coach: "Prof. Camila",
+              spots: "10/15 cupos",
             },
             Jueves: {
               name: "Boxeo Recreativo",
               type: "boxeo",
               coach: "Prof. Martín",
+              spots: "12/12 LLENO",
             },
             Viernes: {
               name: "GAP & Core",
               type: "kick",
               coach: "Prof. Camila",
+              spots: "9/15 cupos",
             },
             Sábado: null,
           },
@@ -2883,49 +3504,31 @@
               name: "Funcional",
               type: "funcional",
               coach: "Prof. Camila",
+              spots: "14/15 cupos",
             },
             Martes: {
               name: "Funcional",
               type: "funcional",
               coach: "Prof. Camila",
+              spots: "13/15 cupos",
             },
             Miércoles: {
               name: "Funcional",
               type: "funcional",
               coach: "Prof. Camila",
+              spots: "14/15 cupos",
             },
             Jueves: {
               name: "Funcional",
               type: "funcional",
               coach: "Prof. Camila",
+              spots: "12/15 cupos",
             },
             Viernes: {
               name: "Funcional",
               type: "funcional",
               coach: "Prof. Camila",
-            },
-            Sábado: null,
-          },
-        },
-        {
-          hour: "21:00 hs",
-          slots: {
-            Lunes: {
-              name: "Boxeo Recreativo",
-              type: "boxeo",
-              coach: "Prof. Martín",
-            },
-            Martes: null,
-            Miércoles: {
-              name: "Boxeo Recreativo",
-              type: "boxeo",
-              coach: "Prof. Martín",
-            },
-            Jueves: null,
-            Viernes: {
-              name: "Boxeo Recreativo",
-              type: "boxeo",
-              coach: "Prof. Martín",
+              spots: "11/15 cupos",
             },
             Sábado: null,
           },
@@ -2944,7 +3547,7 @@
               <td>
                 <button class="slot-btn slot-${item.type}" onclick="quickSelectSlot('${item.name}', '${day}', '${row.hour}')">
                   <span>${item.name}</span>
-                  <small>${item.coach}</small>
+                  <small>${item.coach} · ${item.spots}</small>
                 </button>
               </td>
             `;
@@ -2969,7 +3572,7 @@
       }
 
       // =========================================================
-      // 5. ESTADO INTERACTIVO (RESERVAS, CLIENTES, PUNTOS Y MURO)
+      // 5. ESTADO INTERACTIVO (RUTINAS, RESERVAS, FERIADOS, SOCIOS)
       // =========================================================
       const AVATARS = {
         valentina:
@@ -2990,11 +3593,56 @@
           "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=240&q=80",
       };
 
-      const STORAGE_KEY = "smartmenu_gym_prospecto_v1";
+      const STORAGE_KEY = "smartmenu_gym_prospecto_v2";
 
       const DEFAULT_DATA = {
         userPoints: 420,
+        rankingPeriod: "mensual",
         clientQuotaWarn: false,
+        activeRoutineDay: "Día 1 · Tren Inferior",
+        holiday: {
+          active: true,
+          title:
+            "Aviso Especial / Feriado: Horario reducido de 09:00 a 21:00 hs",
+          desc: "Sala de musculación abierta con instructores de guardia. Clases grupales sujetas a reserva previa.",
+        },
+        routines: [
+          {
+            id: 11,
+            day: "Día 1 · Tren Inferior",
+            name: "Sentadilla Libre con Barra",
+            sets: "4 x 10 reps",
+            note: "40 kg · Descanso 90s",
+          },
+          {
+            id: 12,
+            day: "Día 1 · Tren Inferior",
+            name: "Prensa Inclinada 45°",
+            sets: "4 x 12 reps",
+            note: "100 kg · Controlar bajada",
+          },
+          {
+            id: 13,
+            day: "Día 2 · Empuje y Core",
+            name: "Press Banca Plano",
+            sets: "4 x 10 reps",
+            note: "30 kg · Pausa 1s abajo",
+          },
+          {
+            id: 14,
+            day: "Día 2 · Empuje y Core",
+            name: "Plancha Abdominal Isométrica",
+            sets: "3 x 45 seg",
+            note: "Activar zona media",
+          },
+          {
+            id: 15,
+            day: "Día 3 · Tracción y Cardio",
+            name: "Jalón al Pecho Polea Alta",
+            sets: "4 x 12 reps",
+            note: "35 kg · Espalda recta",
+          },
+        ],
         bookings: [
           {
             id: 1,
@@ -3043,7 +3691,7 @@
             name: "Camila Herrera",
             avatar: AVATARS.camila,
             plan: "Pase Libre Mensual",
-            due: "03/12/2026",
+            due: "09/12/2026",
             status: "por_vencer",
           },
           {
@@ -3067,7 +3715,7 @@
             name: "Lucas Díaz",
             avatar: AVATARS.lucas,
             plan: "Pase Libre Mensual",
-            due: "04/12/2026",
+            due: "08/12/2026",
             status: "por_vencer",
           },
         ],
@@ -3078,7 +3726,7 @@
             role: "Dueño / Coordinación",
             avatar: AVATARS.profeLucas,
             time: "Hoy · 08:30 hs",
-            text: "¡Arrancamos diciembre con todo! Recordá que pagando tu cuota al día y sumando tus fotos diarias entrenando acumulás puntos canjeables por suplementos y descuentos.",
+            text: "¡Arrancamos el mes con todo! Recordá que pagando tu cuota al día y sumando tus fotos diarias entrenando acumulás puntos canjeables por suplementos y descuentos.",
             likes: 19,
             liked: false,
           },
@@ -3130,6 +3778,151 @@
 
       let state = loadData();
 
+      // FERIADOS
+      function renderHolidayBanner() {
+        const banner = document.getElementById("holidayBanner");
+        banner.classList.toggle("hidden", !state.holiday.active);
+        document.getElementById("holidayTitle").textContent =
+          state.holiday.title;
+        document.getElementById("holidayDesc").textContent = state.holiday.desc;
+      }
+
+      function saveHolidayConfig(e) {
+        e.preventDefault();
+        state.holiday.title = document
+          .getElementById("holidayTitleInput")
+          .value.trim();
+        state.holiday.desc = document
+          .getElementById("holidayDescInput")
+          .value.trim();
+        state.holiday.active = true;
+        saveData();
+        renderHolidayBanner();
+        showToast("Cartel de feriado actualizado en la portada.");
+      }
+
+      function toggleHolidayActive() {
+        state.holiday.active = !state.holiday.active;
+        saveData();
+        renderHolidayBanner();
+        showToast(
+          state.holiday.active
+            ? "Cartel de feriado visible en Inicio."
+            : "Cartel de feriado ocultado.",
+        );
+      }
+
+      // RUTINAS (CLIENTE Y TRAINER)
+      const ROUTINE_DAYS = [
+        "Día 1 · Tren Inferior",
+        "Día 2 · Empuje y Core",
+        "Día 3 · Tracción y Cardio",
+      ];
+
+      function selectRoutineDay(day) {
+        state.activeRoutineDay = day;
+        saveData();
+        renderRoutines();
+      }
+
+      function addExerciseToRoutine(e) {
+        e.preventDefault();
+        const day = document.getElementById("trainerDaySelect").value;
+        const name = document.getElementById("exNameInput").value.trim();
+        const sets = document.getElementById("exSetsInput").value.trim();
+        const note =
+          document.getElementById("exNoteInput").value.trim() ||
+          "Técnica controlada";
+
+        state.routines.push({
+          id: Date.now(),
+          day,
+          name,
+          sets,
+          note,
+        });
+        state.activeRoutineDay = day;
+        document.getElementById("exNameInput").value = "";
+        document.getElementById("exSetsInput").value = "";
+        document.getElementById("exNoteInput").value = "";
+        saveData();
+        renderRoutines();
+        showToast(`Ejercicio agregado a ${day}`);
+      }
+
+      function deleteRoutineExercise(id) {
+        state.routines = state.routines.filter((r) => r.id !== id);
+        saveData();
+        renderRoutines();
+        showToast("Ejercicio eliminado de la rutina.");
+      }
+
+      function renderRoutines() {
+        document.getElementById("clientRoutineTabs").innerHTML =
+          ROUTINE_DAYS.map(
+            (d) => `
+            <button
+              class="routine-day-pill ${state.activeRoutineDay === d ? "active" : ""}"
+              onclick="selectRoutineDay('${d}')"
+            >
+              ${d}
+            </button>
+          `,
+          ).join("");
+
+        const dayItems = state.routines.filter(
+          (r) => r.day === state.activeRoutineDay,
+        );
+
+        document.getElementById("clientRoutineList").innerHTML = dayItems.length
+          ? dayItems
+              .map(
+                (r) => `
+              <div class="booked-item">
+                <div>
+                  <strong>${r.name}</strong>
+                  <span>${r.sets} · ${r.note}</span>
+                </div>
+                <span class="role-tag">${r.day.split(" · ")[0]}</span>
+              </div>
+            `,
+              )
+              .join("")
+          : `<p style="color: var(--muted); font-size: 13.5px;">No hay ejercicios cargados para este día.</p>`;
+
+        document.getElementById("trainerRoutineList").innerHTML = state.routines
+          .map(
+            (r) => `
+            <div class="booked-item">
+              <div>
+                <strong>${r.name} <small style="color: var(--accent)">(${r.day.split(" · ")[0]})</small></strong>
+                <span>${r.sets} · ${r.note}</span>
+              </div>
+              <button class="btn-cancel-mini" onclick="deleteRoutineExercise(${r.id})">Quitar</button>
+            </div>
+          `,
+          )
+          .join("");
+      }
+
+      // EMPLEADO: ACREDITAR PUNTOS EN BARRA
+      function creditReceptionPoints(e) {
+        e.preventDefault();
+        const memberName = document.getElementById("staffMemberSelect").value;
+        const [ptsStr, concept] = document
+          .getElementById("staffConceptSelect")
+          .value.split("|");
+        const pts = Number(ptsStr);
+
+        if (memberName === "Valentina Morales") {
+          state.userPoints += pts;
+          saveData();
+          renderRanking();
+        }
+        showToast(`+${pts} pts acreditados a ${memberName} (${concept})`);
+      }
+
+      // TURNOS CLIENTE
       function syncAvailableSlots(preferredHour = null) {
         const disc = document.getElementById("classSelect").value;
         const day = document.getElementById("daySelect").value;
@@ -3227,6 +4020,27 @@
       }
 
       // ADMIN PANEL
+      function addNewMember(e) {
+        e.preventDefault();
+        const name = document.getElementById("newMemberName").value.trim();
+        const plan = document.getElementById("newMemberPlan").value;
+        const due = document.getElementById("newMemberDue").value.trim();
+
+        state.members.unshift({
+          id: Date.now(),
+          name,
+          avatar: AVATARS.lucas,
+          plan,
+          due,
+          status: "al_dia",
+        });
+
+        document.getElementById("newMemberName").value = "";
+        saveData();
+        renderAdminPanel();
+        showToast(`Socio ${name} dado de alta con cuota al día.`);
+      }
+
       function cycleMemberStatus(memberId) {
         const m = state.members.find((item) => item.id === memberId);
         if (!m) return;
@@ -3298,8 +4112,30 @@
       }
 
       // =========================================================
-      // 6. PUNTOS Y RANKING
+      // 6. PUNTOS Y RANKING (SEMANAL / MENSUAL / ANUAL)
       // =========================================================
+      function switchRankingPeriod(period) {
+        state.rankingPeriod = period;
+        document
+          .getElementById("tabRankSemanal")
+          .classList.toggle("active", period === "semanal");
+        document
+          .getElementById("tabRankMensual")
+          .classList.toggle("active", period === "mensual");
+        document
+          .getElementById("tabRankAnual")
+          .classList.toggle("active", period === "anual");
+
+        const titles = {
+          semanal: "Ranking General · Semanal",
+          mensual: "Ranking General · Mensual",
+          anual: "Ranking General · Anual",
+        };
+        document.getElementById("rankingHeading").textContent = titles[period];
+        saveData();
+        renderRanking();
+      }
+
       function addDemoPoints(pts, reason) {
         state.userPoints += pts;
         saveData();
@@ -3308,36 +4144,44 @@
       }
 
       function renderRanking() {
+        const mult =
+          state.rankingPeriod === "semanal"
+            ? 0.35
+            : state.rankingPeriod === "anual"
+              ? 4.2
+              : 1;
+
+        const valPts = Math.round(state.userPoints * mult);
         document.getElementById("userPointsDisplay").textContent =
-          `${state.userPoints} pts`;
+          `${valPts} pts`;
 
         const board = [
           {
             name: "Martín Sosa",
             avatar: AVATARS.martin,
-            streak: "Cuota al día + Reseña Google + 14 fotos",
-            pts: 900,
+            streak: "Cuota al día + Reseña Google + Fotos diarias",
+            pts: Math.round(900 * mult),
             isYou: false,
           },
           {
             name: "Valentina Morales (Vos)",
             avatar: AVATARS.valentina,
-            streak: "Cuota al día + Compras + Estados diarios",
-            pts: state.userPoints,
+            streak: "Cuota al día + Compras barra + Estados",
+            pts: valPts,
             isYou: true,
           },
           {
             name: "Facundo Ruiz",
             avatar: AVATARS.facundo,
             streak: "Cuota al día + 6 fotos diarias",
-            pts: 400,
+            pts: Math.round(400 * mult),
             isYou: false,
           },
           {
             name: "Camila Herrera",
             avatar: AVATARS.camila,
             streak: "Reseña Google + 5 fotos diarias",
-            pts: 350,
+            pts: Math.round(350 * mult),
             isYou: false,
           },
         ].sort((a, b) => b.pts - a.pts);
@@ -3377,7 +4221,7 @@
       }
 
       // =========================================================
-      // 7. COMUNIDAD SEGURA (SOLO REACCIÓN MOTIVAR, SIN DM PRIVADOS)
+      // 7. COMUNIDAD SEGURA
       // =========================================================
       function toggleMotivate(feedType, postId) {
         const list =
@@ -3460,9 +4304,6 @@
           .join("");
       }
 
-      // =========================================================
-      // NOTIFICACIONES TOAST E INICIALIZACIÓN
-      // =========================================================
       function showToast(msg) {
         const toast = document.getElementById("toastMsg");
         toast.textContent = msg;
@@ -3474,8 +4315,10 @@
         );
       }
 
+      renderHolidayBanner();
       renderCalendarGrid();
       syncAvailableSlots();
+      renderRoutines();
       renderClientBookings();
       renderAdminPanel();
       renderRanking();
